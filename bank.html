@@ -1,0 +1,918 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>el_stasito bank</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Auth Page */
+        .auth-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            color: #4fc3f7;
+            border-bottom: 2px solid #4fc3f7;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4fc3f7;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4fc3f7;
+            box-shadow: 0 0 10px rgba(79, 195, 247, 0.3);
+        }
+
+        button {
+            padding: 15px;
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: #f44336;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Stories */
+        .stories-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .stories-title {
+            margin-bottom: 15px;
+            color: #4fc3f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stories {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .story {
+            min-width: 150px;
+            height: 200px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .story-add {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .story-add i {
+            font-size: 2rem;
+            color: #4fc3f7;
+        }
+
+        /* Cards */
+        .cards-section, .transfer-section, .admin-section, .terminal-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #4fc3f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+            height: 180px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-number {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin: 20px 0;
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .balance {
+            font-size: 2.5rem;
+            text-align: center;
+            margin: 20px 0;
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        /* Transfer */
+        .transfer-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Terminal */
+        .terminal {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .terminal-amount {
+            font-size: 3rem;
+            margin: 30px 0;
+            color: #4fc3f7;
+        }
+
+        .nfc-simulator {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nfc-simulator:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Admin Panel */
+        .admin-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .user-list {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a237e;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-container {
+                margin: 50px auto;
+                padding: 30px 20px;
+            }
+            
+            .transfer-form,
+            .admin-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-number {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Page -->
+    <div id="authPage" class="container">
+        <div class="auth-container">
+            <div class="logo">
+                <i class="fas fa-university"></i> el_stasito bank
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchTab('login')">Вход</div>
+                <div class="auth-tab" onclick="switchTab('register')">Регистрация</div>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUsername" placeholder="Имя пользователя" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+                </div>
+                <button type="submit">Войти</button>
+            </form>
+            <form id="registerForm" class="auth-form hidden">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="registerUsername" placeholder="Имя пользователя" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPassword" placeholder="Пароль" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-user-tag"></i>
+                    <input type="text" id="registerFullName" placeholder="ФИО владельца" required>
+                </div>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appPage" class="container hidden">
+        <header>
+            <h1><i class="fas fa-university"></i> el_stasito bank</h1>
+            <div class="user-info">
+                <span id="currentUser">Пользователь</span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
+        </header>
+
+        <!-- Stories -->
+        <div class="stories-container">
+            <div class="stories-title">
+                <h2><i class="fas fa-history"></i> Истории банка</h2>
+                <div id="adminStoryControls" class="hidden">
+                    <button onclick="openAddStoryModal()"><i class="fas fa-plus"></i> Добавить историю</button>
+                </div>
+            </div>
+            <div class="stories" id="storiesList">
+                <!-- Stories will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Balance -->
+        <div class="cards-section">
+            <h2 class="section-title">Ваш баланс</h2>
+            <div class="balance" id="userBalance">0 ₽</div>
+        </div>
+
+        <!-- User Card -->
+        <div class="cards-section">
+            <h2 class="section-title">Ваша карта</h2>
+            <div class="card">
+                <div>EL STASITO BANK</div>
+                <div class="card-number" id="cardNumber">0000 0000 0000 0000</div>
+                <div class="card-details">
+                    <div>
+                        <div>СРОК ДЕЙСТВИЯ</div>
+                        <div id="cardExpiry">ММ/ГГ</div>
+                    </div>
+                    <div>
+                        <div>CVV</div>
+                        <div id="cardCVV">***</div>
+                    </div>
+                    <div>
+                        <div>ВЛАДЕЛЕЦ</div>
+                        <div id="cardHolder">ФИО</div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="toggleCVV()"><i class="fas fa-eye"></i> Показать/скрыть CVV</button>
+        </div>
+
+        <!-- Money Transfer -->
+        <div class="transfer-section">
+            <h2 class="section-title">Перевод средств</h2>
+            <form class="transfer-form" onsubmit="makeTransfer(event)">
+                <div class="input-group">
+                    <i class="fas fa-credit-card"></i>
+                    <input type="text" id="transferCard" placeholder="Номер карты получателя" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-ruble-sign"></i>
+                    <input type="number" id="transferAmount" placeholder="Сумма" required min="1">
+                </div>
+                <button type="submit">Перевести</button>
+            </form>
+        </div>
+
+        <!-- Admin Sections -->
+        <div id="adminSections" class="hidden">
+            <!-- Add Funds -->
+            <div class="admin-section">
+                <h2 class="section-title">Панель администратора</h2>
+                <div class="admin-controls">
+                    <div>
+                        <h3><i class="fas fa-money-bill-wave"></i> Зачисление средств</h3>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="fundsUsername" placeholder="Имя пользователя">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-ruble-sign"></i>
+                            <input type="number" id="fundsAmount" placeholder="Сумма" min="1">
+                        </div>
+                        <button onclick="addFunds()"><i class="fas fa-plus"></i> Зачислить</button>
+                    </div>
+                    
+                    <div>
+                        <h3><i class="fas fa-users"></i> Пользователи</h3>
+                        <div class="user-list" id="usersList">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal -->
+            <div class="terminal-section">
+                <h2 class="section-title">Терминал оплаты</h2>
+                <div class="terminal">
+                    <div class="input-group">
+                        <i class="fas fa-ruble-sign"></i>
+                        <input type="number" id="terminalAmount" placeholder="Введите сумму для оплаты" min="1">
+                    </div>
+                    <button onclick="openTerminal()"><i class="fas fa-terminal"></i> Открыть терминал</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal Modal -->
+    <div id="terminalModal" class="modal">
+        <div class="modal-content">
+            <h2 class="section-title">Терминал оплаты <button onclick="closeTerminal()" style="background: none; border: none; color: white; font-size: 1.5rem;">×</button></h2>
+            <div class="terminal">
+                <div>Ожидание NFC оплаты...</div>
+                <div class="terminal-amount" id="terminalAmountDisplay">0 ₽</div>
+                <div class="nfc-simulator" onclick="simulateNFCPayment()">
+                    <i class="fas fa-mobile-alt" style="font-size: 3rem;"></i>
+                    <div>Коснитесь для имитации NFC оплаты</div>
+                    <div style="font-size: 0.8rem; margin-top: 10px; color: #4fc3f7;">(В реальной системе здесь будет NFC модуль)</div>
+                </div>
+                <div id="terminalStatus">Статус: Ожидание оплаты</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Story Modal -->
+    <div id="storyModal" class="modal">
+        <div class="modal-content">
+            <h2 class="section-title">Добавить историю <button onclick="closeAddStoryModal()" style="background: none; border: none; color: white; font-size: 1.5rem;">×</button></h2>
+            <div class="input-group">
+                <i class="fas fa-heading"></i>
+                <input type="text" id="storyTitle" placeholder="Заголовок истории">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-link"></i>
+                <input type="url" id="storyUrl" placeholder="Ссылка на видео (YouTube/Vimeo)">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-image"></i>
+                <input type="url" id="storyImage" placeholder="Ссылка на изображение (опционально)">
+            </div>
+            <button onclick="addStory()"><i class="fas fa-plus"></i> Добавить историю</button>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        const ADMIN_USERNAME = 'el_stasito';
+        const ADMIN_PASSWORD = '78547854';
+        let currentUser = null;
+        let terminalAmount = 0;
+        let cvvVisible = false;
+
+        // Initialize storage
+        if (!localStorage.getItem('bankUsers')) {
+            const adminUser = {
+                username: ADMIN_USERNAME,
+                password: ADMIN_PASSWORD,
+                fullName: 'Администратор Банка',
+                balance: 1000000,
+                card: generateCard(),
+                isAdmin: true
+            };
+            localStorage.setItem('bankUsers', JSON.stringify([adminUser]));
+        }
+
+        if (!localStorage.getItem('bankStories')) {
+            localStorage.setItem('bankStories', JSON.stringify([
+                {
+                    title: 'Открытие нового филиала',
+                    url: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+                    image: 'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                    date: new Date().toISOString()
+                }
+            ]));
+        }
+
+        // Utility functions
+        function generateCard() {
+            const number = '4' + Array.from({length: 15}, () => Math.floor(Math.random() * 10)).join('');
+            const expiry = `${String(Math.floor(Math.random() * 12) + 1).padStart(2, '0')}/${String(new Date().getFullYear() + Math.floor(Math.random() * 5) + 1).slice(2)}`;
+            const cvv = String(Math.floor(Math.random() * 900) + 100);
+            return { number, expiry, cvv };
+        }
+
+        function formatCardNumber(number) {
+            return number.replace(/(.{4})/g, '$1 ').trim();
+        }
+
+        // Auth functions
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+            document.querySelector(`.auth-tab:nth-child(${tab === 'login' ? 1 : 2})`).classList.add('active');
+        }
+
+        function login(username, password) {
+            const users = JSON.parse(localStorage.getItem('bankUsers'));
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', username);
+                showApp();
+                return true;
+            }
+            return false;
+        }
+
+        function register(username, password, fullName) {
+            const users = JSON.parse(localStorage.getItem('bankUsers'));
+            
+            if (users.find(u => u.username === username)) {
+                alert('Пользователь с таким именем уже существует!');
+                return false;
+            }
+            
+            const newUser = {
+                username,
+                password,
+                fullName,
+                balance: 1000,
+                card: generateCard(),
+                isAdmin: false
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('bankUsers', JSON.stringify(users));
+            currentUser = newUser;
+            localStorage.setItem('currentUser', username);
+            showApp();
+            return true;
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showAuth();
+        }
+
+        // UI functions
+        function showAuth() {
+            document.getElementById('authPage').classList.remove('hidden');
+            document.getElementById('appPage').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+        }
+
+        function showApp() {
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('appPage').classList.remove('hidden');
+            loadUserData();
+            loadStories();
+            
+            if (currentUser.isAdmin) {
+                document.getElementById('adminSections').classList.remove('hidden');
+                document.getElementById('adminStoryControls').classList.remove('hidden');
+                loadUsersList();
+            } else {
+                document.getElementById('adminSections').classList.add('hidden');
+                document.getElementById('adminStoryControls').classList.add('hidden');
+            }
+        }
+
+        function loadUserData() {
+            document.getElementById('currentUser').textContent = currentUser.fullName;
+            document.getElementById('userBalance').textContent = `${currentUser.balance.toLocaleString()} ₽`;
+            document.getElementById('cardNumber').textContent = formatCardNumber(currentUser.card.number);
+            document.getElementById('cardExpiry').textContent = currentUser.card.expiry;
+            document.getElementById('cardCVV').textContent = cvvVisible ? currentUser.card.cvv : '***';
+            document.getElementById('cardHolder').textContent = currentUser.fullName.toUpperCase();
+        }
+
+        function toggleCVV() {
+            cvvVisible = !cvvVisible;
+            document.getElementById('cardCVV').textContent = cvvVisible ? currentUser.card.cvv : '***';
+        }
+
+        function loadStories() {
+            const stories = JSON.parse(localStorage.getItem('bankStories'));
+            const container = document.getElementById('storiesList');
+            container.innerHTML = '';
+            
+            stories.forEach((story, index) => {
+                const storyEl = document.createElement('div');
+                storyEl.className = 'story';
+                storyEl.innerHTML = `
+                    <img src="${story.image}" alt="${story.title}" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;bottom:0;background:rgba(0,0,0,0.7);width:100%;padding:10px;">
+                        ${story.title}
+                    </div>
+                `;
+                storyEl.onclick = () => window.open(story.url, '_blank');
+                container.appendChild(storyEl);
+            });
+            
+            if (currentUser.isAdmin) {
+                const addBtn = document.createElement('div');
+                addBtn.className = 'story story-add';
+                addBtn.innerHTML = `<i class="fas fa-plus"></i><div>Добавить</div>`;
+                addBtn.onclick = () => openAddStoryModal();
+                container.appendChild(addBtn);
+            }
+        }
+
+        function loadUsersList() {
+            const users = JSON.parse(localStorage.getItem('bankUsers'));
+            const container = document.getElementById('usersList');
+            container.innerHTML = '';
+            
+            users.filter(u => !u.isAdmin).forEach(user => {
+                const userEl = document.createElement('div');
+                userEl.className = 'user-item';
+                userEl.innerHTML = `
+                    <div>
+                        <div><strong>${user.fullName}</strong></div>
+                        <div style="font-size:0.8rem;">${user.username}</div>
+                    </div>
+                    <div>${user.balance.toLocaleString()} ₽</div>
+                `;
+                userEl.onclick = () => {
+                    document.getElementById('fundsUsername').value = user.username;
+                    document.getElementById('fundsAmount').focus();
+                };
+                container.appendChild(userEl);
+            });
+        }
+
+        // Transfer functions
+        function makeTransfer(e) {
+            e.preventDefault();
+            const card = document.getElementById('transferCard').value.replace(/\s/g, '');
+            const amount = parseInt(document.getElementById('transferAmount').value);
+            
+            if (amount > currentUser.balance) {
+                alert('Недостаточно средств!');
+                return;
+            }
+            
+            if (amount <= 0) {
+                alert('Введите корректную сумму!');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('bankUsers'));
+            const recipient = users.find(u => u.card.number === card);
+            
+            if (!recipient) {
+                alert('Карта получателя не найдена!');
+                return;
+            }
+            
+            if (recipient.username === currentUser.username) {
+                alert('Нельзя переводить самому себе!');
+                return;
+            }
+            
+            currentUser.balance -= amount;
+            recipient.balance += amount;
+            
+            localStorage.setItem('bankUsers', JSON.stringify(users));
+            loadUserData();
+            
+            alert(`Успешно переведено ${amount} ₽ пользователю ${recipient.fullName}`);
+            e.target.reset();
+        }
+
+        // Admin functions
+        function addFunds() {
+            const username = document.getElementById('fundsUsername').value;
+            const amount = parseInt(document.getElementById('fundsAmount').value);
+            
+            if (!username || !amount || amount <= 0) {
+                alert('Введите корректные данные!');
+                return;
+            }
+            
+            const users = JSON.parse(localStorage.getItem('bankUsers'));
+            const user = users.find(u => u.username === username);
+            
+            if (!user) {
+                alert('Пользователь не найден!');
+                return;
+            }
+            
+            user.balance += amount;
+            localStorage.setItem('bankUsers', JSON.stringify(users));
+            
+            if (currentUser.username === username) {
+                currentUser.balance = user.balance;
+                loadUserData();
+            }
+            
+            loadUsersList();
+            document.getElementById('fundsAmount').value = '';
+            alert(`Успешно зачислено ${amount} ₽ пользователю ${user.fullName}`);
+        }
+
+        function openTerminal() {
+            const amount = parseInt(document.getElementById('terminalAmount').value);
+            
+            if (!amount || amount <= 0) {
+                alert('Введите корректную сумму!');
+                return;
+            }
+            
+            terminalAmount = amount;
+            document.getElementById('terminalAmountDisplay').textContent = `${amount.toLocaleString()} ₽`;
+            document.getElementById('terminalModal').style.display = 'flex';
+            document.getElementById('terminalStatus').textContent = 'Статус: Ожидание оплаты';
+        }
+
+        function closeTerminal() {
+            document.getElementById('terminalModal').style.display = 'none';
+            document.getElementById('terminalAmount').value = '';
+        }
+
+        function simulateNFCPayment() {
+            const users = JSON.parse(localStorage.getItem('bankUsers'));
+            const nonAdminUsers = users.filter(u => !u.isAdmin);
+            
+            if (nonAdminUsers.length === 0) {
+                alert('Нет пользователей для оплаты!');
+                return;
+            }
+            
+            // Simulate random user payment
+            const randomUser = nonAdminUsers[Math.floor(Math.random() * nonAdminUsers.length)];
+            
+            if (randomUser.balance < terminalAmount) {
+                document.getElementById('terminalStatus').textContent = `Статус: Недостаточно средств у ${randomUser.fullName}`;
+                return;
+            }
+            
+            randomUser.balance -= terminalAmount;
+            localStorage.setItem('bankUsers', JSON.stringify(users));
+            
+            document.getElementById('terminalStatus').textContent = 
+                `Статус: Успешно! ${terminalAmount.toLocaleString()} ₽ списано с карты ${formatCardNumber(randomUser.card.number)}`;
+            
+            setTimeout(() => {
+                closeTerminal();
+                alert(`Оплата прошла успешно! Со счета ${randomUser.fullName} списано ${terminalAmount} ₽`);
+            }, 2000);
+        }
+
+        function openAddStoryModal() {
+            document.getElementById('storyModal').style.display = 'flex';
+        }
+
+        function closeAddStoryModal() {
+            document.getElementById('storyModal').style.display = 'none';
+            document.getElementById('storyTitle').value = '';
+            document.getElementById('storyUrl').value = '';
+            document.getElementById('storyImage').value = '';
+        }
+
+        function addStory() {
+            const title = document.getElementById('storyTitle').value;
+            const url = document.getElementById('storyUrl').value;
+            const image = document.getElementById('storyImage').value || 
+                         'https://images.unsplash.com/photo-1601597111158-2fceff292cdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80';
+            
+            if (!title || !url) {
+                alert('Заполните обязательные поля!');
+                return;
+            }
+            
+            const stories = JSON.parse(localStorage.getItem('bankStories'));
+            stories.unshift({
+                title,
+                url,
+                image,
+                date: new Date().toISOString()
+            });
+            
+            localStorage.setItem('bankStories', JSON.stringify(stories));
+            loadStories();
+            closeAddStoryModal();
+            alert('История успешно добавлена!');
+        }
+
+        // Event listeners
+        document.getElementById('loginForm').onsubmit = function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!login(username, password)) {
+                alert('Неверное имя пользователя или пароль!');
+            }
+        };
+
+        document.getElementById('registerForm').onsubmit = function(e) {
+            e.preventDefault();
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const fullName = document.getElementById('registerFullName').value;
+            
+            if (!register(username, password, fullName)) {
+                alert('Ошибка регистрации!');
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                const users = JSON.parse(localStorage.getItem('bankUsers'));
+                const user = users.find(u => u.username === savedUser);
+                if (user) {
+                    currentUser = user;
+                    showApp();
+                } else {
+                    showAuth();
+                }
+            } else {
+                showAuth();
+            }
+            
+            // Demo data for testing
+            if (!localStorage.getItem('demoDataAdded')) {
+                const users = JSON.parse(localStorage.getItem('bankUsers'));
+                if (users.length === 1) { // Only admin exists
+                    users.push({
+                        username: 'demo_user',
+                        password: '123456',
+                        fullName: 'Иванов Иван Иванович',
+                        balance: 5000,
+                        card: generateCard(),
+                        isAdmin: false
+                    });
+                    localStorage.setItem('bankUsers', JSON.stringify(users));
+                    localStorage.setItem('demoDataAdded', 'true');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
